@@ -87,7 +87,7 @@ namespace CSProject2
             //enum에서 0부터 시작하니까 많은 분들이 마이너스를 신경 안쓰는데
             //enum은 ine자료형이랑 똑같다! -2147483648 ~ 2147483647
 			//가끔씩은 -1이 "문제 생김" 이라고 표현하는 곳들도 많아요!
-			_지정되지않은키 = -1
+			_지정되지않은키 = -1,
             //컴퓨터가 봤을 때에는 숫자 x 45도 하면 각도가 됨
             //인간은 그냥 글자 봄 => 양쪽아 모두 이득이다
             우, 우상 , 상, 좌상, 좌, 좌하, 하, 우하,
@@ -138,7 +138,7 @@ namespace CSProject2
 				ConsoleKey.LeftArrow or ConsoleKey.A										=>	조작키.좌,
 				ConsoleKey.RightArrow or ConsoleKey.D										=>	조작키.우,
                 ConsoleKey.Enter or ConsoleKey.Spacebar or ConsoleKey.Tab or ConsoleKey.Z   =>  조작키.확인,
-				ConsoleKey.Escape.														    =>  조작키.메뉴,
+				ConsoleKey.Escape														    =>  조작키.메뉴,
                 ConsoleKey.X																=>  조작키.취소,
 				//무시
             };
