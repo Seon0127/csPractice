@@ -9,6 +9,11 @@
 		//									공격(누구) => 누구를 때리기!
 		//									f()
 		static void Main()
+		{ 
+		  PrintScreen.ShowTitle();
+		}
+
+		static void ReferenecType_ValueType()
 		{
 			//PrintScreen.ShowTitle();
 
@@ -18,20 +23,34 @@
             float timePassed;
 			timePassed = initialTime;
 
-			//Unit과 CCDuration의 개념을 만들어 놓고 왔기 때문에!
-			//복수 대상
+			//구조체는 " 값 타임" 입니다!
+			//구조채에다가 다른 구조체를 대입(=)하는 경우에도
+			//복사가 일어난다!
+			//실제 값을 저장하는 용도!
 
-			unit sona = new(), teemo = new();
+			CCDuration shieldCharge = new() { type = CrowdControl.Stun, time = 1.75f };
+			CCDuration usingCC;
+			usingCC = shieldCharge;
+
+            //Unit과 CCDuration의 개념을 만들어 놓고 왔기 때문에!
+            //복수 대상
+			//Class는 참조타임 => 몬스터를 바라봐야 한다고나 => 원본을 대상으로 하는 경우!
+			//												객체 단위의 무언가를 만들 때 사용한다!
+
+            unit sona = new(), teemo = new();
 			unit revengeTarget;
 			revengeTarget = teemo;
 
 			Console.WriteLine($"지난시간 : {timePassed}");
-			Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
+            Console.WriteLine($"군중제어 : {usingCC.time}");
+            Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
 
 			timePassed += 15f;
+			usingCC.time = 0.5f;
 			revengeTarget.curHP = 1;
 
             Console.WriteLine($"지난시간 : {timePassed}");
+            Console.WriteLine($"군중제어 : {usingCC.time}");
             Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
 
             //원본을 따져봤을 때에 => float는 원본이 훼손 x, Init은 원손이 훼손
@@ -74,8 +93,9 @@
 			//
 			//
             Console.WriteLine($"==========inspecting===========");
-            Console.WriteLine($"지난시간 : {initialTime}");
-            Console.WriteLine($"복수대상 : {teemo.curHP}");
+            Console.WriteLine($"조기시간 : {initialTime}");
+            Console.WriteLine($"방패밀기 : {shieldCharge.time}");
+            Console.WriteLine($"캡틴티모 : {teemo.curHP}");
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json.Serialization;
 
@@ -49,21 +50,34 @@ namespace CSProject2
 			Console.WriteLine("GAME        ");
 			녹색();
 			Console.WriteLine("==============================");
+			색깔초기화();
 
-			//Script  :  대본  (콤푸타)
-			//만들고 있는 친구의 기준으로 생각하기!
-			//WriteLine  : 한줄쓰기 (컴퓨터가)
-			//ReadLine  :  한줄읽기 (컴퓨터가)
-			//컴퓨터는 "사용자가 쓴 글" 을 읽는 거니까
-			//내가 쓴 글은 언제나 존재하는가? 언제?
-			//ReadLine에 도착하면 => 글을 쓸 수 있도록 컴퓨터가 입력 권한을 준다!
-			//버그가 나서 게임을 출시 못하는 경우
-			//컴파일이 안됨 ====> 빨간 줄  ====> 구문 오류 => syntex Error
-			//                                  문제일까? => 요즘은 다 찾아줌
-			//결과물을 안 받는 다고 문제가 생기지는.... 않겠지?
-			//구문 오류는 x
-			//논리 오류는 가능성 있음
-			인풋키보드();
+
+
+			int select = 0;
+		
+			반짝한줄("[           시작하기            ]", select, 0);
+
+
+            반짝한줄("[           환경설정            ]", select, 1);
+
+			 
+            반짝한줄("[           게임종료            ]", select, 2);
+
+            //Script  :  대본  (콤푸타)
+            //만들고 있는 친구의 기준으로 생각하기!
+            //WriteLine  : 한줄쓰기 (컴퓨터가)
+            //ReadLine  :  한줄읽기 (컴퓨터가)
+            //컴퓨터는 "사용자가 쓴 글" 을 읽는 거니까
+            //내가 쓴 글은 언제나 존재하는가? 언제?
+            //ReadLine에 도착하면 => 글을 쓸 수 있도록 컴퓨터가 입력 권한을 준다!
+            //버그가 나서 게임을 출시 못하는 경우
+            //컴파일이 안됨 ====> 빨간 줄  ====> 구문 오류 => syntex Error
+            //                                  문제일까? => 요즘은 다 찾아줌
+            //결과물을 안 받는 다고 문제가 생기지는.... 않겠지?
+            //구문 오류는 x
+            //논리 오류는 가능성 있음
+            인풋키보드();
 
             이름 = 정보입력("당신의 이름은 입력해주세요");
 			클래스 = 정보입력("당신은 어떤 클래스인가요");
@@ -193,6 +207,16 @@ namespace CSProject2
             return 입력한내용; // 리턴을 하는 타이밍 = 계산이 끝나서 이거 받아!
         }
 
+		//				반짝한줄(숫자 , 숫자 , 글자)
+		static void 반짝한줄(string sentence, int selectedNumber, int highlightNumber)
+            { 
+			//	선택된			빛나는 숫자가 동일하면 빛나게
+		if (selectedNumber == highlightNumber) 선택색깔();
+		else			색깔초기화();
+        Console.WriteLine(sentence);
+            색깔초기화();
+			}
+
 
         static void 색깔초기화()
 		{
@@ -202,7 +226,14 @@ namespace CSProject2
 		static void 입력창색깔()
 		{
 			Console.BackgroundColor = ConsoleColor.White;
-			Console.BackgroundColor = ConsoleColor.Black;
+			Console.ForegroundColor = ConsoleColor.Black;
+
+		}
+
+		static void 선택색깔()
+		{
+			Console.BackgroundColor = ConsoleColor.White;
+			Console.ForegroundColor = ConsoleColor.DarkYellow;
 
 		}
 
