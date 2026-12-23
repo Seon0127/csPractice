@@ -4,6 +4,14 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json.Serialization;
 
+//메인화면을 그리는 함수는 이렇게 생겼을거야
+delegate void MainScreenDrawingFunction();
+delegate void OptionDrawingFunction(ref int select);
+//선택지를 그리는 함수는 이렇게 생겼을거야
+delegate void InputFunction(CSProject2.PrintScreen.조작키 입력된키, ref int selesc);
+//입력을 받는 함수는 이렇게 생겼을 거야
+
+
 namespace CSProject2
 {
 	internal class PrintScreen
@@ -16,17 +24,45 @@ namespace CSProject2
         static string? 이름;
 		static string? 클래스;
 
-        //프로그래밍에서 이름을 지을 때에
-        //띄어쓰기가 안되니까 대신 => _를 쓰거나 
-        //스페이스로 띄어쓰기를 하는 게 아니라 => Shift로 띄어쓰기를 한다!
-        //캐릭터생성
-        //캐릭터쌩성? 대문자가 안돼..
-        //캐릭터_생성
-        //마우스를 올리면 진명이 나옴 => 얘를 사용하려면 진명이 있어야 함!
-        //public  : 공공의   << 누구든지 나에게 부탁할 수 있다!
-        //private : 개인적인 << 남이 나한테 감히 명령으로 할 수 없는 것
-        //			모든 기능에 기본 탑재!
-        public static void ShowTitle()
+
+
+        static int index = 0;
+
+
+		static MainScreenDrawingFunction 본문그리기   = ShowTitle;
+
+		static OptionDrawingFunction 선택지그리기 = 타이틀;
+
+
+		static InputFunction 입력받기 = 타이틀입력;
+
+
+
+
+        public static void 업데이트()
+		{
+			ShowTitle();
+			타이틀(ref index);
+		}
+
+        public static void Input(조작키 입력된키)
+		{
+			타이틀입력(입력된키, ref index);
+
+		}
+
+		//프로그래밍에서 이름을 지을 때에
+		//띄어쓰기가 안되니까 대신 => _를 쓰거나 
+		//스페이스로 띄어쓰기를 하는 게 아니라 => Shift로 띄어쓰기를 한다!
+		//캐릭터생성
+		//캐릭터쌩성? 대문자가 안돼..
+		//캐릭터_생성
+		//마우스를 올리면 진명이 나옴 => 얘를 사용하려면 진명이 있어야 함!
+		//public  : 공공의   << 누구든지 나에게 부탁할 수 있다!
+		//private : 개인적인 << 남이 나한테 감히 명령으로 할 수 없는 것
+		//			모든 기능에 기본 탑재!
+		public static void ShowTitle()
+		
 		{
 			//Background : 배경
 			//배경 색깔!
@@ -51,19 +87,6 @@ namespace CSProject2
 			녹색();
 			Console.WriteLine("==============================");
 			색깔초기화();
-
-			int select = 0;
-            타이틀입력(ref select);
-            타이틀입력(ref select);
-            타이틀입력(ref select);
-
-
-
-            이름		=	정보입력("당신의 이름은 입력해주세요");
-			클래스	=	정보입력("당신은 어떤 클래스인가요");
-
-			//그게 당신의 [닉네임] 입니까?
-			Console.WriteLine(클래스);
 		}
 
 		//자료형: 어자피 컴퓨터 안에 있는 모든 것은 0과 1일 거고
@@ -76,7 +99,7 @@ namespace CSProject2
 
 		//컴퓨터는 숫자로 읽고, 나는 글자로 읽을 수 있도록
 		//글자를 숫자에 매핑해놓는 것!
-		enum 조작키
+		public enum 조작키
 		{
             //enum에서 0부터 시작하니까 많은 분들이 마이너스를 신경 안쓰는데
             //enum은 ine자료형이랑 똑같다! -2147483648 ~ 2147483647
@@ -98,7 +121,7 @@ namespace CSProject2
 		//모든키는 다 쓸수 있는 것은 아니고
 		//특정한 키 중에 하나를 누르는 거다
 		//키를 받아서 구분해보기!
-		static 조작키 인풋키보드()
+		public static 조작키 인풋키보드()
 		{
 			ConsoleKeyInfo 입력한키;
 			입력한키 = Console.ReadKey();
@@ -212,26 +235,43 @@ namespace CSProject2
 		//이 친구가 "참고" 였으면 좋겠다
 		//				Reference
 		//								원본을 그대로 가져라 => 이 안쪽에서 select를 바꾸면 원본도 바뀌어요!
-		static void 타이틀입력 (ref int select)
+		static void 타이틀(ref int select)
 		{
-        반짝한줄("[           시작하기            ]", select, 0);
-        반짝한줄("[           환경설정            ]", select, 1);
-        반짝한줄("[           게임종료            ]", select, 2);
+			반짝한줄("[           시작하기            ]", select, 0);
+			반짝한줄("[           환경설정            ]", select, 1);
+			반짝한줄("[           게임종료            ]", select, 2);
+		}
 
-        조작키 입력된키;
-        입력된키 = 인풋키보드();
+		static void 타이틀입력(조작키 입력된키, ref int select)
+		{
+			bool 계속해야하는거니;
 
+			계속해야하는거니 = 방향키(입력된키, ref select);
 			
+			if(!0계속해야하는거니)
+			{
+				//지금 선택된 대상으로 이동하는 것!
+			}
+		}
+
+
+
+		static bool 방향키(조작키 입력된키, ref int select)
+        {
 			switch(입력된키)
 			{
 				case 조작키.상:
 					select = Math.Max(select - 1, 0);
-					break; 
+					return true;
+				
 				case 조작키.하:
                     select = Math.Min(select + 1, 2);
-                    break;
-				default:
-                    break;
+					return true;
+
+                case 조작키.확인:
+					return false; //하루종일은 할 수 
+                default:
+                    return false;
             }
 }
 

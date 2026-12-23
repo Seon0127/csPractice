@@ -9,9 +9,24 @@
 		//									공격(누구) => 누구를 때리기!
 		//									f()
 		static void Main()
-		{ 
-		  PrintScreen.ShowTitle();
-		}
+		{
+			PrintScreen.조작키 input = PrintScreen.조작키._지정되지않은키;
+
+            //if 메뉴가 눌리지 않았다면
+            //while 메뉴가 눌리지 않은 동안에
+            
+			do
+			{ 
+			//그리기 전에 지우고!
+			Console.Clear();
+            //화면을 그린다!
+			PrintScreen.업데이트();
+			//입력을 한다!
+			input = PrintScreen.인풋키보드();
+			PrintScreen.Input(input);
+			}
+			while (input != PrintScreen.조작키.메뉴);
+        }
 
 		static void ReferenecType_ValueType()
 		{
