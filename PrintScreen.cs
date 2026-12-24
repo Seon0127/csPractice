@@ -16,39 +16,60 @@ namespace CSProject2
 {
 	internal class PrintScreen
 	{
-        //문장 한줄일지도?  몰?루
-        //저장하는 공간! 을 만드는 방법!
-        //뭘 저장하려고 하는지 / 무슨 이름으로 부를 것인지
+		//문장 한줄일지도?  몰?루
+		//저장하는 공간! 을 만드는 방법!
+		//뭘 저장하려고 하는지 / 무슨 이름으로 부를 것인지
 		//   자료의 형태 
 		//   자료형
-        static string? 이름;
+		static string? 이름;
 		static string? 클래스;
 
 
-
-        static int index = 0;
-
-
-		static MainScreenDrawingFunction 본문그리기   = ShowTitle;
-
-		static OptionDrawingFunction 선택지그리기 = 타이틀;
-
-
-		static InputFunction 입력받기 = 타이틀입력;
+		static int 마스터 = 70;
+		static int 배경음 = 70;
+		static int 효과음 = 70;
 
 
 
+		static int index = 0;
+
+
+		static MainScreenDrawingFunction 본문그리기 = ShowTitle;
+
+		static OptionDrawingFunction	 선택지그리기 = 타이틀;
+
+		static InputFunction			 입력받기 = 타이틀입력;
+
+        static void 타이틀화면으로()
+        {
+            본문그리기 = ShowTitle;
+            선택지그리기 = 타이틀;
+            입력받기 = 타이틀입력;
+        }
+
+        static void 환경설정으로()
+        {
+            본문그리기	= showOption;
+            선택지그리기 = OptionMenu;
+            입력받기		= OptionInput;
+        }
+
+		static void 소리설정화면으로()
+		{
+			본문그리기 = ShowSounds;
+			선택지그리기 = SoundsMenu;
+			입력받기 = SoundsInput;
+        }
 
         public static void 업데이트()
 		{
-			ShowTitle();
-			타이틀(ref index);
+            본문그리기();
+            선택지그리기(ref index);
 		}
 
-        public static void Input(조작키 입력된키)
+		public static void Input(조작키 입력된키)
 		{
-			타이틀입력(입력된키, ref index);
-
+            입력받기(입력된키, ref index);
 		}
 
 		//프로그래밍에서 이름을 지을 때에
@@ -62,7 +83,6 @@ namespace CSProject2
 		//private : 개인적인 << 남이 나한테 감히 명령으로 할 수 없는 것
 		//			모든 기능에 기본 탑재!
 		public static void ShowTitle()
-		
 		{
 			//Background : 배경
 			//배경 색깔!
@@ -88,6 +108,118 @@ namespace CSProject2
 			Console.WriteLine("==============================");
 			색깔초기화();
 		}
+
+		static void showOption()
+		{
+			녹색();
+			Console.WriteLine("Option");
+			Console.WriteLine("==============================");
+		}
+		static void OptionMenu(ref int select)
+		{
+			Console.WriteLine("------------------");
+			반짝한줄($"BMG		:◁  {배경음}%    ▷",select, 0);
+			반짝한줄($"SFX		:◁  {효과음}%    ▷",select, 1);
+			반짝한줄($"Master		:◁  {마스터}%    ▷",select, 2);
+			녹색();
+			Console.WriteLine("------------------");
+			노랑();
+			Console.WriteLine("------------------");
+			녹색();
+			Console.WriteLine("------------------");
+			반짝한줄("Type", select, 3);
+			녹색();
+			Console.WriteLine("------------------");
+			색깔초기화();
+			반짝한줄("Exit", select, 4);
+		}
+		static void OptionInput(조작키 입력된키, ref int select)
+		{
+				bool 계속해야하는거니;
+				계속해야하는거니 = 방향키(입력된키, ref select, 5);
+
+			if (!계속해야하는거니)
+			{
+				switch (select)
+				{
+					case 0:
+						break;
+					case 1:
+						break;
+					case 2:
+						break;
+					case 3:
+						소리설정화면으로();
+						break;
+					case 4:
+						break;
+					case 5:
+						select = 1;
+						타이틀화면으로();
+						break;
+					default:
+						break;
+				}
+			}
+		}
+
+        static void ShowSounds()
+        {
+            녹색();
+            Console.WriteLine("Option");
+            Console.WriteLine("==============================");
+        }
+        static void SoundsMenu(ref int select)
+        {
+            반짝한줄("GamePlays,", select, 0);
+            반짝한줄("Inputs,", select, 1);
+            반짝한줄("Graphics", select, 2);
+            반짝한줄("Sounds", select, 3);
+            반짝한줄("Miscellaneous", select, 4);
+            녹색();
+            Console.WriteLine();
+            색깔초기화();
+            반짝한줄("Exit", select, 5);
+		}
+		static void SoundsInput(조작키 입력된키, ref int select)
+		{
+			switch (입력된키)
+			{
+				case 조작키.좌:
+					switch (select)
+					{
+						case 0: 마스터--; break;
+						case 1: 배경음--; break;
+						case 2: 효과음--; break;
+					}
+					break;
+				case 조작키.우:
+                    switch (select)
+                    {
+                        case 0: 마스터++; break;
+                        case 1: 배경음++; break;
+                        case 2: 효과음++; break;
+                    }
+                    break;
+			}
+			if (!방향키(입력된키, ref select, 5))
+			{
+				switch (select)
+				{
+					case 3:
+						break;
+					case 4:
+						select = 3;
+						타이틀화면으로();
+						break;
+					default:
+						break;
+				}
+			}
+		}
+
+
+
 
 		//자료형: 어자피 컴퓨터 안에 있는 모든 것은 0과 1일 거고
 		//        0과 1의 뭉치를 어떻게 읽을 건지 선택한다
@@ -246,17 +378,29 @@ namespace CSProject2
 		{
 			bool 계속해야하는거니;
 
-			계속해야하는거니 = 방향키(입력된키, ref select);
-			
-			if(!0계속해야하는거니)
+			계속해야하는거니 = 방향키(입력된키, ref select, 2);
+
+			if (!계속해야하는거니)
 			{
-				//지금 선택된 대상으로 이동하는 것!
-			}
+                switch (select)
+                {
+                    case 0:
+                        break;
+                    case 1:                        
+						select = 5;
+						환경설정으로();
+                        break;
+                    case 2:
+                        break;
+                    default:
+                        break;
+                }
+            }
 		}
 
 
 
-		static bool 방향키(조작키 입력된키, ref int select)
+		static bool 방향키(조작키 입력된키, ref int select, int 최댓값)
         {
 			switch(입력된키)
 			{
@@ -265,7 +409,7 @@ namespace CSProject2
 					return true;
 				
 				case 조작키.하:
-                    select = Math.Min(select + 1, 2);
+                    select = Math.Min(select + 1, 최댓값);
 					return true;
 
                 case 조작키.확인:
